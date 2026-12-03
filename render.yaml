@@ -1,0 +1,15 @@
+services:
+  - type: worker
+    name: nyantos-discord-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: DB_PATH
+        value: /var/data/requests.db
+    disk:
+      name: bot-data
+      mountPath: /var/data
+      sizeGB: 1
